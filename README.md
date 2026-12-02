@@ -15,42 +15,63 @@ Q(next) = T ⊕ Q   (Q(next) = Q if T = 0, Q(next) = Q' if T = 1)
 <img width="625" height="50" alt="image" src="https://github.com/user-attachments/assets/65034a51-5642-46ac-940a-f7ee975cea9c" />
 
 ## Design / RTL Program
-
+``
+// gedit dff_tff.v
+ 
+module dff (
+    input  wire clk,   // clock
+    input  wire rst,   // asynchronous active-high reset
+    input  wire D,     // data input
+    output reg  Q      // output
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            Q <= 1'b0;
+        else
+            Q <= D;
+    end
+endmodule
+``
 ## Testbench Program
-
-
-
+``
+module tff (
+    input  wire clk,   // clock
+    input  wire rst,   // asynchronous active-high reset
+    input  wire T,     // toggle input
+    output reg  Q      // output
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            Q <= 1'b0;
+        else if (T)
+            Q <= ~Q;
+        else
+            Q <= Q;
+    end
+endmodule
+``
 ## Truth Table
-
+<img width="906" height="607" alt="TRUTH TABLE" src="https://github.com/user-attachments/assets/9f2f5186-7d30-45d9-827a-56a1d72b30b5" />
 <img width="349" height="264" alt="image" src="https://github.com/user-attachments/assets/d05e6f9d-ff68-466e-9eb8-52e22fa1b961" />
-
 ## Simulation Procedure
-
 STEP 1 – Open Terminal
-
 Open a terminal in the experiment folder.
-
 STEP 2 – Load Synopsys Environment
 source /synopsys/start.sh
-
 STEP 3 – Compile Using VCS
 vcs dff_tff.v tb.v -full64
 If compilation is successful, VCS generates the simulation executable:
 simv
-
 STEP 4 – Run Simulation
 ./simv
 The terminal displays the reset, clock, D/T inputs and the corresponding outputs Qd and Qt at every change (via $monitor). A VCD waveform file is also generated:
 dff_tff.vcd
-
 STEP 5 – Open DVE
 dve -full64
 Other option:
 dve -full64 &
 A DVE environment will open.
-
 ## DVE Waveform Verification
-
 In DVE:
 ●	Open the testbench hierarchy.
 
@@ -78,8 +99,8 @@ Q(next) = T ⊕ Q   (T Flip-Flop)
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
 
 **## Output**
-
-
+<img width="1917" height="882" alt="wave1" src="https://github.com/user-attachments/assets/d5286084-98e6-48cf-a1d8-572dedc7efa4" />
+<img width="1915" height="882" alt="wave2" src="https://github.com/user-attachments/assets/886d0dc3-affc-46bc-b764-389e106ae690" />
 ## Viva-Voce Questions
 
 ●	What is the difference between a latch and a flip-flop?
